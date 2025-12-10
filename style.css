@@ -12,42 +12,74 @@ body {
   align-items: center;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Colorful gradient background */
-  background: linear-gradient(
-    135deg,
-    #ff9a9e 0%,
-    #fad0c4 25%,
-    #fbc2eb 50%,
-    #a18cd1 75%,
-    #f6d365 100%
-  );
+  /* Premium dark gradient background */
+  background: radial-gradient(circle at top, #1e293b 0, transparent 50%),
+              radial-gradient(circle at bottom, #020617 0, #020617 55%, #000 100%);
+  background-attachment: fixed;
+  color: #e5e7eb;
+  position: relative;
+  overflow: hidden;
 }
 
-/* White card in center */
+/* Moving soft light overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.25), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(244, 114, 182, 0.25), transparent 55%);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  animation: bgMove 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Background slow movement */
+@keyframes bgMove {
+  0% {
+    transform: translate3d(-20px, -10px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(20px, 10px, 0) scale(1.05);
+  }
+}
+
+/* Wrapper */
 .wrapper {
   padding: 20px;
   width: 100%;
   max-width: 420px;
+  position: relative;
+  z-index: 1;
 }
 
+/* Glass card */
 .card {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 18px;
-  padding: 24px 22px 26px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+  border-radius: 20px;
+  padding: 26px 22px 26px;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(148, 163, 184, 0.15);
   text-align: center;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
 }
 
+/* Title premium look */
 .card h1 {
   font-size: 1.6rem;
-  margin-bottom: 8px;
-  color: #222;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #e5e7eb, #38bdf8, #a855f7);
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
+/* Optional subtitle (if you add later) */
 .subtitle {
   font-size: 0.9rem;
-  color: #555;
+  color: #9ca3af;
   margin-bottom: 18px;
 }
 
@@ -55,25 +87,43 @@ body {
 .links {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 /* Base button style */
 .btn {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 
-  padding: 10px 14px;
+  padding: 11px 15px;
   border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
 
   color: white;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.15s ease,
+    background 0.2s ease;
+  overflow: hidden;
+}
+
+/* Glow aura behind button */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  filter: blur(16px);
+  z-index: -1;
+  transition: opacity 0.2s ease;
 }
 
 /* Icon size */
@@ -83,62 +133,97 @@ body {
 
 /* Specific button colors */
 .btn-whatsapp {
-  background: #25d366;
-  box-shadow: 0 8px 18px rgba(37, 211, 102, 0.5);
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.55);
+}
+.btn-whatsapp::before {
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.9), transparent 55%);
 }
 
 .btn-facebook {
-  background: #1877f2;
-  box-shadow: 0 8px 18px rgba(24, 119, 242, 0.5);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.55);
+}
+.btn-facebook::before {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.9), transparent 55%);
 }
 
 .btn-instagram {
-  background: radial-gradient(
-    circle at 30% 30%,
-    #fdf497 0%,
-    #fd5949 50%,
-    #d6249f 75%,
-    #285aeb 100%
-  );
-  box-shadow: 0 8px 18px rgba(214, 36, 159, 0.5);
+  background: radial-gradient(circle at 30% 30%, #f97316 0%, #ec4899 40%, #8b5cf6 90%);
+  box-shadow: 0 8px 18px rgba(236, 72, 153, 0.55);
+}
+.btn-instagram::before {
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.9), transparent 55%);
 }
 
 .btn-app {
-  background: linear-gradient(135deg, #0be881, #05c46b);
-  box-shadow: 0 8px 18px rgba(5, 196, 107, 0.5);
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  box-shadow: 0 8px 18px rgba(34, 197, 94, 0.65);
+}
+.btn-app::before {
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.9), transparent 55%);
+}
+
+/* Apple App Store button */
+.btn-apple {
+  background: radial-gradient(circle at 10% 0, #f9fafb 0%, #111827 40%, #020617 100%);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.85);
+}
+.btn-apple::before {
+  background: radial-gradient(circle, rgba(249, 250, 251, 0.8), transparent 55%);
 }
 
 .btn-google-review {
-  background: linear-gradient(135deg, #fbbc05, #ea4335);
-  box-shadow: 0 8px 18px rgba(234, 67, 53, 0.5);
+  background: linear-gradient(135deg, #facc15, #f97316, #ef4444);
+  box-shadow: 0 8px 18px rgba(234, 179, 8, 0.6);
+}
+.btn-google-review::before {
+  background: radial-gradient(circle, rgba(234, 179, 8, 0.9), transparent 55%);
 }
 
 .btn-other {
-  background: linear-gradient(135deg, #34ace0, #706fd3);
-  box-shadow: 0 8px 18px rgba(112, 111, 211, 0.5);
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.6);
+}
+.btn-other::before {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.9), transparent 55%);
 }
 
-/* Hover effect */
+/* 🔥 Hover glowing animation */
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-  opacity: 0.95;
+  transform: translateY(-2px) scale(1.01);
+  opacity: 0.98;
+  animation: glow 1.4s ease-in-out infinite alternate;
+}
+.btn:hover::before {
+  opacity: 1;
+}
+
+/* Glow animation keyframes */
+@keyframes glow {
+  0% {
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 28px rgba(248, 250, 252, 0.4);
+  }
 }
 
 /* Small note */
 .note {
   font-size: 0.8rem;
-  color: #777;
+  color: #9ca3af;
+  margin-top: 6px;
 }
 
 /* Mobile responsive */
 @media (max-width: 480px) {
   .card {
-    padding: 18px 16px 22px;
+    padding: 20px 16px 22px;
   }
 
   .card h1 {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
   }
 
   .btn {
